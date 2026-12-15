@@ -9,15 +9,15 @@ const store = {
 /* Trails: core starter set. Amenities/lighting are NOT asserted unless verified in notes.
    Expand this array later with Kay's Bestie Tips and checked source links. */
 const TRAILS = [
-  {name:"Gateway State Trail", city:"St. Paul to Stillwater", area:"Twin Cities", tags:["winter","parking","long run"], note:"Kay's weekend group-training route from Phalen Lake toward Stillwater. Bathroom, water, plowing and lighting: check before you go."},
+  {name:"Gateway State Trail", city:"St. Paul to Stillwater", area:"Twin Cities", tags:["winter","parking","long run"], note:"Long paved route from Phalen Lake toward Stillwater, popular for weekend long runs. Bathroom, water, plowing and lighting: check before you go."},
   {name:"Lake Phalen", city:"St. Paul", area:"Twin Cities", tags:["winter","parking","loop"], note:"Lighting varies. Bathroom, water and winter conditions: check before you go."},
   {name:"Lake Nokomis", city:"Minneapolis", area:"Twin Cities", tags:["winter","parking","loop","short run"], note:"Bathroom, water, plowing and lighting: check before you go."},
   {name:"Bde Maka Ska", city:"Minneapolis", area:"Twin Cities", tags:["winter","parking","loop"], note:"Bathroom, water, plowing and lighting: check before you go."},
   {name:"Lake Harriet", city:"Minneapolis", area:"Twin Cities", tags:["winter","parking","loop"], note:"Bathroom, water, plowing and lighting: check before you go."},
   {name:"Minnehaha Falls / Minnehaha Creek", city:"Minneapolis", area:"Twin Cities", tags:["winter","parking"], note:"Ice and footing can change fast near falls/creek. Bathroom, water and lighting: check before you go."},
   {name:"West River Parkway", city:"Minneapolis", area:"Twin Cities", tags:["winter","parking","river"], note:"Bathroom, water, plowing and lighting: check before you go."},
-  {name:"Midtown Greenway", city:"Minneapolis", area:"Twin Cities", tags:["winter","lit","parking"], note:"Verified lit in Kay's earlier research. Bathroom, water and winter conditions: check before you go."},
-  {name:"Black Dog / Minnesota River area", city:"Burnsville", area:"South Metro", tags:["winter","parking"], note:"South-metro option near Kay's weekday base. Bathroom, water, plowing and lighting: check before you go."},
+  {name:"Midtown Greenway", city:"Minneapolis", area:"Twin Cities", tags:["winter","lit","parking"], note:"Lighting verified in earlier research. Bathroom, water and winter conditions: check before you go."},
+  {name:"Black Dog / Minnesota River area", city:"Burnsville", area:"South Metro", tags:["winter","parking"], note:"South-metro river option. Bathroom, water, plowing and lighting: check before you go."},
   {name:"Lebanon Hills Regional Park", city:"Eagan / Apple Valley", area:"South Metro", tags:["winter","parking","trails"], note:"Trail footing varies. Bathroom, water and lighting: check before you go."},
   {name:"Hyland Lake Park Reserve", city:"Bloomington", area:"South Metro", tags:["winter","parking","loop"], note:"Bathroom, water, plowing and lighting: check before you go."},
   {name:"Elm Creek Park Reserve", city:"Maple Grove", area:"Twin Cities", tags:["winter","parking","long run"], note:"Bathroom, water, plowing and lighting: check before you go."},
