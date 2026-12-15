@@ -315,8 +315,27 @@ const TRACKS=[
  {name:"Midnight Miles", bpm:76, chords:[[233.1,293.7,349.2,466.2],[207.7,261.6,311.1,415.3],[185,233.1,293.7,370],[196,246.9,293.7,392]], bass:[116.5,103.8,92.5,98]},
 ];
 let audioCtx=null, musicOn=false, musicTimer=null, step=0, trackIdx=store.get("track",0)%TRACKS.length, crackleSrc=null;
+/* Music is ON by default. Only an explicit toggle-off stores "off";
+   a missing preference means on. musicWanted = Kay's intent,
+   musicOn = actually audible right now, musicPending = autoplay was
+   blocked and we are waiting for the first tap. The label follows
+   intent, so it never reads OFF just because the browser blocked
+   autoplay on load. */
+let musicWanted=store.get("musicPref","on")!=="off";
+let musicPending=musicWanted;
 const musicBtn=$("#musicBtn");
-function musicLabel(){ musicBtn.textContent = musicOn ? `♪ ${TRACKS[trackIdx].name} ON` : "♪ lo-fi OFF"; }
+function musicLabel(){
+  musicBtn.textContent = musicOn ? `♪ ${TRACKS[trackIdx].name} ON`
+    : musicWanted ? "♪ lo-fi ON…"
+    : "♪ lo-fi OFF";
+  musicBtn.classList.toggle("is-on",musicOn);
+  musicBtn.classList.toggle("is-pending",!musicOn&&musicWanted);
+  musicBtn.classList.toggle("is-off",!musicWanted);
+  musicBtn.setAttribute("aria-pressed",musicWanted?"true":"false");
+  musicBtn.title = musicOn ? "Lo-fi R&B on · tap to turn off · double-tap for next track"
+    : musicWanted ? "Lo-fi R&B on — tap anywhere to start the beat · tap here to start now"
+    : "Lo-fi R&B off · tap to turn on";
+}
 function noiseBuffer(){ const len=audioCtx.sampleRate*2, buf=audioCtx.createBuffer(1,len,audioCtx.sampleRate), d=buf.getChannelData(0);
   for(let i=0;i<len;i++) d[i]=Math.random()*2-1; return buf; }
 function playChord(freqs,when,dur){ freqs.forEach(f=>{ const o=audioCtx.createOscillator(),o2=audioCtx.createOscillator(),g=audioCtx.createGain(),fl=audioCtx.createBiquadFilter();
@@ -361,33 +380,52 @@ function scheduleBar(){
   musicTimer=setTimeout(scheduleBar, bar*1000-40);
 }
 async function startMusic(){
+  if(!musicWanted) return false;
+  musicPending=true; musicLabel();
   try{
     audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
     await audioCtx.resume();
-    if(audioCtx.state!=="running") return false;
-    if(musicOn) return true;
-    musicOn=true; startCrackle(); scheduleBar(); musicLabel(); return true;
-  }catch{ return false; }
+    if(audioCtx.state!=="running"){ musicPending=true; musicLabel(); return false; }
+    if(musicOn){ musicPending=false; musicLabel(); return true; }
+    musicOn=true; musicPending=false; startCrackle(); scheduleBar(); musicLabel(); return true;
+  }catch{ musicPending=musicWanted; musicLabel(); return false; }
 }
 function stopMusic(){ musicOn=false; clearTimeout(musicTimer); musicTimer=null;
   if(crackleSrc){ try{crackleSrc.stop();}catch{} crackleSrc=null; } musicLabel(); }
 musicBtn.addEventListener("click",async(e)=>{
   e.stopPropagation();
-  if(musicOn){ stopMusic(); store.set("musicPref","off"); }
-  else if(e.shiftKey||e.altKey){ trackIdx=(trackIdx+1)%TRACKS.length; store.set("track",trackIdx); store.set("musicPref","on"); await startMusic(); musicLabel(); }
-  else { store.set("musicPref","on"); await startMusic(); }
+  if(musicOn){
+    /* Explicit toggle-off: remember it, stay off on future loads. */
+    musicWanted=false; musicPending=false; store.set("musicPref","off"); stopMusic();
+  }else{
+    /* Wanted but not audible yet (autoplay blocked) or currently off:
+       this tap is the gesture, so start now instead of toggling off. */
+    if(e.shiftKey||e.altKey){ trackIdx=(trackIdx+1)%TRACKS.length; store.set("track",trackIdx); }
+    musicWanted=true; store.set("musicPref","on"); await startMusic(); musicLabel();
+  }
 });
 musicBtn.addEventListener("dblclick",async()=>{ trackIdx=(trackIdx+1)%TRACKS.length; store.set("track",trackIdx);
-  if(musicOn){ stopMusic(); await startMusic(); } musicLabel(); });
-musicBtn.title="Lo-fi R&B on/off · double-tap for next track";
+  if(musicOn){ stopMusic(); await startMusic(); }
+  else if(musicWanted){ await startMusic(); }
+  musicLabel(); });
 musicLabel();
-/* Autoplay: on by default unless Kay turned it off. Browsers may block sound
-   until first tap — then start on first interaction anywhere. */
-if(store.get("musicPref","on")==="on"){
-  startMusic().then(ok=>{ if(!ok){
-    const kickstart=()=>{ if(store.get("musicPref","on")==="on") startMusic();
-      document.removeEventListener("pointerdown",kickstart); document.removeEventListener("keydown",kickstart); };
-    document.addEventListener("pointerdown",kickstart); document.addEventListener("keydown",kickstart);
+/* Autoplay: on by default unless Kay explicitly turned it off. Browsers
+   may block sound until first tap — label stays "♪ lo-fi ON…" and the
+   first tap/key anywhere (except the toggle itself, whose click starts
+   it) kickstarts the beat. */
+if(musicWanted){
+  const kickstart=(e)=>{
+    if(e.target===musicBtn) return;
+    startMusic().then(ok=>{ if(ok){
+      document.removeEventListener("pointerdown",kickstart);
+      document.removeEventListener("keydown",kickstart);
+    }});
+  };
+  document.addEventListener("pointerdown",kickstart);
+  document.addEventListener("keydown",kickstart);
+  startMusic().then(ok=>{ if(ok){
+    document.removeEventListener("pointerdown",kickstart);
+    document.removeEventListener("keydown",kickstart);
   }});
 }
 

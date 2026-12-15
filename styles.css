@@ -331,7 +331,8 @@ main{padding-top:6px}
 .eyebrow{font-family:var(--px);font-weight:700;letter-spacing:2px;font-size:12px;margin:0 0 6px;color:#8a3b55}
 .eyebrow.light{color:#f4a7bd}
 .novaHi{font-family:var(--px);font-size:20px;line-height:1.35;margin:0 0 8px}
-.novaCard button{background:#fff}
+.novaCard button{background:#fff;color:#123524;border-color:#17301f}
+.novaCard button:hover{background:#ffe3ec;color:#123524}
 .dash{border:0;border-top:3px dashed #17301f;margin:14px 0}
 .feelingQ{font-family:var(--px);font-weight:700;font-size:17px}
 .feelingChips button.active,.chips button.active{background:#123524;color:#fff}
@@ -393,4 +394,38 @@ footer{color:#bfe8c9}
   .tabs button{font-size:11px;padding:7px 7px;letter-spacing:0}
   .formGrid{grid-template-columns:1fr}
   .novaAvatar{flex-basis:58px;height:72px}
+}
+
+/* ---- contrast guard: dark evergreen text on every white/pink button ---- */
+.novaCard button,
+.result button:not(.primary),
+.pinkNote button:not(.primary){
+  background:#fff;color:#123524;border-color:#17301f;
+}
+.novaCard button:hover,
+.result button:not(.primary):hover,
+.pinkNote button:not(.primary):hover{
+  background:#ffe3ec;color:#123524;
+}
+.novaCard .feelingChips button.active,
+.novaCard .chips button.active{
+  background:#123524;color:#fff;border-color:#17301f;
+}
+button.primary,
+.tabs button.active,
+.filters button.active{
+  color:#17301f;
+}
+.hearts button{color:#8fb89c}
+.hearts button.on{background:#ffd9e4;color:#a4133c;border-color:#17301f}
+.musicBtn.is-on,
+.musicBtn.is-pending{
+  background:#f4a7bd;color:#123524;border-color:#17301f;
+}
+.musicBtn.is-on:hover,
+.musicBtn.is-pending:hover{
+  background:#ffd9e4;color:#123524;
+}
+.musicBtn.is-off{
+  background:#17402a;color:#eaffef;border-color:#2f7d4c;
 }
