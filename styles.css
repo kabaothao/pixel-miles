@@ -429,3 +429,8 @@ button.primary,
 .musicBtn.is-off{
   background:#17402a;color:#eaffef;border-color:#2f7d4c;
 }
+
+/* iOS date input overflow fix Dec 15 */
+input[type="date"]{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;-webkit-appearance:none;appearance:none}
+label{display:block;max-width:100%;min-width:0}
+.card,section,main{overflow-x:clip}
