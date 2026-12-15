@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#123524">
+<meta name="theme-color" content="#0d2b1d">
 <meta name="description" content="Pixel Miles — a running journal for how it felt, not just how fast. Minnesota trails, winter layers, race-day calm.">
 <title>Pixel Miles — feelings over data</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -11,78 +11,165 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header class="top">
-  <div class="logo" aria-hidden="true">♥</div>
-  <div><h1>Pixel Miles</h1><p>How it felt, not just how fast.</p></div>
-  <button id="musicBtn" class="pill" type="button">♪ lo-fi</button>
+<header class="sceneWrap">
+  <div class="scene scene-meadow" id="heroScene" aria-label="Pixel runner on a Minnesota trail">
+    <span class="pxcloud pc1"></span><span class="pxcloud pc2"></span><span class="pxcloud pc3"></span>
+    <span class="heartSun">♥</span>
+    <span class="hill hill1"></span><span class="hill hill2"></span>
+    <span class="pine p1"></span><span class="pine p2"></span><span class="pine p3"></span><span class="pine p4"></span><span class="pine p5"></span>
+    <div class="heroRunner" id="heroRunner" aria-hidden="true"></div>
+    <span class="path"></span><span class="grass"></span>
+    <span class="sceneTitle">PIXEL MILES</span>
+  </div>
+  <div class="hud" aria-label="Your progress">
+    <span class="hudLv" id="hudLevel">LV 1</span>
+    <span class="xpBar" role="progressbar" aria-label="Experience progress"><span id="xpFill"></span></span>
+    <span id="hudXp">0 XP</span>
+    <span id="hudStreak">🔥 0 day</span>
+    <span id="hudQuests">▣ 0 quests</span>
+    <button id="musicBtn" class="musicBtn" type="button">♪ lo-fi</button>
+  </div>
+  <nav class="tabs" aria-label="Pixel Miles sections">
+    <button data-tab="home" class="active">HOME</button>
+    <button data-tab="write">WRITE</button>
+    <button data-tab="trails">MN TRAILS</button>
+    <button data-tab="winter">WINTER</button>
+    <button data-tab="quests">QUEST LOG</button>
+    <button data-tab="letters">LETTERS</button>
+    <button data-tab="runner">RUNNER</button>
+  </nav>
 </header>
 
 <main>
-<section class="hero card">
-  <div class="scene" aria-hidden="true"><span class="sun"></span><span class="cloud c1"></span><span class="cloud c2"></span><span class="hill h1"></span><span class="hill h2"></span><span class="tree t1"></span><span class="tree t2"></span><span class="tree t3"></span><span class="block b1">?</span><span class="block b2">♥</span><span class="heart hrt1">♥</span><span class="heart hrt2">♥</span><span class="runner">🏃🏻‍♀️</span><span class="ground"></span></div>
-  <div class="nova">
-    <div class="avatar" aria-hidden="true">✦</div>
-    <div>
-      <p id="novaGreeting"><strong>Hi, I'm Nova.</strong> I'm so happy you're here.</p>
-      <p id="novaLine" class="muted">Showing up and staying consistent means so much.</p>
-      <label class="nameRow">Your name <input id="nameInput" placeholder="Kay" autocomplete="name"></label>
+<!-- HOME -->
+<section id="tab-home" class="tab active">
+  <div class="novaCard">
+    <div class="novaTop">
+      <div class="novaAvatar" id="novaAvatar" aria-hidden="true"></div>
+      <div class="novaText">
+        <p class="eyebrow">NOVA CHECKS IN</p>
+        <p id="novaGreeting" class="novaHi"><strong>Hi, I'm Nova — I'm so happy you're here.</strong></p>
+        <p id="novaLine">You already showed up today. You did the hard part — you showed up. However that run felt, it counts.</p>
+        <div class="row">
+          <button id="novaAnother" type="button">Another note from Nova</button>
+          <button type="button" data-go="runner">Edit my name</button>
+        </div>
+      </div>
     </div>
+    <hr class="dash">
+    <p class="feelingQ" id="feelingQ">How are you feeling today?</p>
+    <div class="chips feelingChips" id="feelingChips">
+      <button data-feeling="Great">Great</button><button data-feeling="Good">Good</button>
+      <button data-feeling="Okay">Okay</button><button data-feeling="Rough">Rough</button>
+      <button data-feeling="Awful">Awful</button>
+    </div>
+    <p class="small dark" id="feelingNote">Tap a feeling — Nova remembers, +5 XP once a day.</p>
   </div>
-  <label class="searchLabel" for="homeSearch">Find a Minnesota trail</label>
-  <input id="homeSearch" class="bigSearch" placeholder="Try: Duluth, bathroom, winter, parking…" autocomplete="off">
-  <div id="homeResults" class="miniResults"></div>
-  <div class="quickGrid">
-    <button data-go="winter">❄ Winter layers</button>
-    <button data-go="calm">♡ Race-Day Calm</button>
-    <button data-go="write">✎ 30-sec journal</button>
-    <button data-go="letters">✉ Dear Future Me</button>
+
+  <div class="card">
+    <h2>Today's Quest</h2>
+    <p><strong>Affirmation of the day</strong></p>
+    <p id="dailyAffirmation" class="affirmation"></p>
+    <p><strong>Small prompt</strong></p>
+    <p id="dailyPrompt" class="prompt"></p>
+    <div class="row">
+      <button class="primary" data-go="write">✎ Write + earn XP</button>
+      <button data-go="calm">♡ Race-Day Calm</button>
+    </div>
+    <div class="stats"><span id="entryCount">0 entries</span><span id="letterCount">0 letters</span><span>Saved on this device only</span></div>
   </div>
-  <p class="small">Dark by about 4:30pm in December in Minnesota. Assume trails are dark unless lighting is verified — bring a headlamp, reflective gear, and tell someone your route.</p>
+
+  <div class="card">
+    <h2>Find a Trail</h2>
+    <label class="searchLabel" for="homeSearch">Minnesota trail search</label>
+    <input id="homeSearch" class="bigSearch" placeholder="Try: Duluth, bathroom, winter, parking…" autocomplete="off">
+    <div id="homeResults" class="miniResults"></div>
+    <div class="quickGrid">
+      <button data-go="winter">❄ Winter layers</button>
+      <button data-go="calm">♡ Race-Day Calm</button>
+      <button data-go="quests">▣ Quest Log</button>
+      <button data-go="letters">✉ Dear Future Me</button>
+    </div>
+    <p class="small">Dark by about 4:30pm in December in Minnesota. Assume trails are dark unless lighting is verified — bring a headlamp, reflective gear, and tell someone your route.</p>
+  </div>
+
+  <div class="card">
+    <h2>Badges</h2>
+    <p class="muted">Journal, keep your streak, seal letters — badges unlock as you show up.</p>
+    <div id="badgeGrid" class="badgeGrid"></div>
+  </div>
 </section>
 
-<nav class="tabs" aria-label="Pixel Miles sections">
-  <button data-tab="home" class="active">Home</button>
-  <button data-tab="trails">Trails</button>
-  <button data-tab="winter">Winter</button>
-  <button data-tab="calm">CALM</button>
-  <button data-tab="write">Write</button>
-  <button data-tab="letters">Letters</button>
-</nav>
-
-<section id="tab-home" class="tab active card">
-  <h2>Today</h2>
-  <p><strong>Affirmation of the day</strong></p>
-  <p id="dailyAffirmation" class="affirmation"></p>
-  <p><strong>Small prompt</strong></p>
-  <p id="dailyPrompt" class="prompt"></p>
-  <button class="primary" data-go="write">Write for 30 seconds</button>
-  <div class="stats"><span id="entryCount">0 entries</span><span id="letterCount">0 letters</span><span>Saved on this device only</span></div>
+<!-- WRITE -->
+<section id="tab-write" class="tab card">
+  <h2>Write</h2>
+  <p class="eyebrow light">TODAY'S PROMPT</p>
+  <p id="writePrompt" class="prompt"></p>
+  <div class="row"><button id="newPrompt" type="button">Shuffle prompt</button></div>
+  <div class="formGrid">
+    <label>Run type
+      <select id="runType">
+        <option value="Easy">Easy · +40 XP</option>
+        <option value="Long run">Long run · +80 XP</option>
+        <option value="Speed">Speed · +60 XP</option>
+        <option value="Tempo">Tempo · +60 XP</option>
+        <option value="Threshold">Threshold · +70 XP</option>
+        <option value="Rest">Rest · +25 XP</option>
+        <option value="Race">Race · +100 XP</option>
+      </select>
+    </label>
+    <label><span id="milesLabel">Miles</span>
+      <input id="runMiles" type="number" min="0" step="0.1" inputmode="decimal" placeholder="0.0">
+    </label>
+  </div>
+  <p class="fieldLabel">How did it feel? <span id="heartsLabel">♥♥♥♡♡</span></p>
+  <div class="hearts" id="heartPicker" role="radiogroup" aria-label="Feeling hearts">
+    <button type="button" data-hearts="1">♥</button><button type="button" data-hearts="2">♥</button>
+    <button type="button" data-hearts="3">♥</button><button type="button" data-hearts="4">♥</button>
+    <button type="button" data-hearts="5">♥</button>
+  </div>
+  <div class="chips" id="moodChips">
+    <button data-mood="proud">proud</button><button data-mood="tired">tired</button><button data-mood="happy">happy</button>
+    <button data-mood="nervous">nervous</button><button data-mood="strong">strong</button><button data-mood="meh">meh</button>
+  </div>
+  <label>Did you feel safe on your run?
+    <select id="safeSelect"><option value="">Skip</option><option>Yes</option><option>Mostly</option><option>No</option></select>
+  </label>
+  <textarea id="entryText" rows="6" placeholder="Dear journal, honestly…"></textarea>
+  <div class="row"><button id="voiceBtn" type="button">▶ Talk instead of typing</button>
+  <button id="saveEntry" class="primary" type="button">Save entry + XP</button></div>
+  <p id="voiceNote" class="small">Talk like you'd talk to a friend. Voice uses your browser if supported; on iPhone Safari try keyboard dictation.</p>
+  <p id="xpToast" class="xpToast" aria-live="polite"></p>
 </section>
 
+<!-- TRAILS -->
 <section id="tab-trails" class="tab card">
   <h2>Minnesota Trails</h2>
-  <p class="muted">Bathroom, water, parking, winter and lighting can change by season. Anything marked “check before you go” is not verified here — check the park/trail page before you head out.</p>
-  <input id="trailSearch" class="bigSearch" placeholder="Search name, city, winter, parking…" autocomplete="off">
+  <p class="muted">Starter set of 14 popular places to run in Minnesota. Bathroom, water, parking, winter and lighting can change by season — anything marked “check before you go” is not verified here. Check the park/trail page before you head out.</p>
+  <input id="trailSearch" class="bigSearch" placeholder="Trail, city, bathroom, lit, plowed…" autocomplete="off">
   <div class="filters">
-    <button data-filter="all" class="active">All</button>
+    <button data-filter="all" class="active">All areas</button>
     <button data-filter="Twin Cities">Twin Cities</button>
     <button data-filter="South Metro">South Metro</button>
     <button data-filter="Duluth">Duluth</button>
     <button data-filter="winter">Winter</button>
     <button data-filter="lit">Lit after dark</button>
   </div>
+  <p class="small" id="trailCount"></p>
   <div id="trailList"></div>
   <div class="safety">
     <h3>Run safe, bestie</h3>
-    <p>Share your route, carry your phone, trust your gut, choose populated/lit routes after dark, and turn around if something feels off. If you need support in Minnesota: Day One 1-866-223-1111. National: RAINN 1-800-656-4673. In an emergency call 911.</p>
+    <p>Share your route, carry your phone, trust your gut, choose populated/lit routes after dark, and turn around if something feels off. Minnesota support: Day One 1-866-223-1111. National: RAINN 1-800-656-4673. Emergency: 911.</p>
   </div>
 </section>
 
+<!-- WINTER -->
 <section id="tab-winter" class="tab card">
-  <h2>Winter what-to-wear</h2>
-  <p class="muted">Use feels-like temperature, not just the number. Wind, snow and darkness change the plan.</p>
+  <h2>Winter What-To-Wear</h2>
+  <div class="pinkNote">Bring a headlamp + reflective gear — it gets dark at like 4:30, rude — and keep gels close to your body so they don't freeze.</div>
+  <p class="muted">Weather is half the outfit, bestie. No live conditions here — check your forecast before you go, then turn that forecast into layers. Dress for feels-like, wind, snow + dark, not just the temp.</p>
   <label>Feels like °F <input id="tempInput" type="number" value="20" min="-30" max="70"></label>
-  <button id="tempBtn" class="primary">Show layers</button>
+  <button id="tempBtn" class="primary" type="button">Show layers</button>
   <div id="winterResult" class="result"></div>
   <ul>
     <li>40°F and below gets tricky: layers you can vent beat one heavy coat.</li>
@@ -92,55 +179,108 @@
   </ul>
 </section>
 
+<!-- QUEST LOG -->
+<section id="tab-quests" class="tab">
+  <div class="questHead">
+    <h2 class="questTitle">QUEST LOG</h2>
+    <div class="questStats">
+      <span><strong id="qEntries">0</strong> entries</span>
+      <span><strong id="qMiles">0</strong> <span id="qUnit">miles</span></span>
+      <span><strong id="qFeelings">0</strong> feelings</span>
+    </div>
+    <button class="primary bigBtn" data-go="write" type="button">+ NEW ENTRY</button>
+    <input id="questSearch" class="bigSearch" placeholder="Search feelings, prompts, entries…" autocomplete="off">
+    <div class="filters" id="questFilters">
+      <button data-qfilter="All" class="active">All</button>
+      <button data-qfilter="Easy">Easy</button>
+      <button data-qfilter="Long run">Long run</button>
+      <button data-qfilter="Speed">Speed</button>
+      <button data-qfilter="Rest">Rest</button>
+      <button data-qfilter="Race">Race</button>
+    </div>
+  </div>
+  <div id="entryList"></div>
+  <div class="card">
+    <h2>Badges</h2>
+    <div id="badgeGrid2" class="badgeGrid"></div>
+    <div class="row"><button id="exportBtn" type="button">Export journal (.md)</button></div>
+  </div>
+</section>
+
+<!-- LETTERS -->
+<section id="tab-letters" class="tab card">
+  <h2>Dear Future Me</h2>
+  <p class="muted">Write it before the race, while the training is real. Seal it until race morning — or the day after — then open it after each race and let past you cheer future you on. Letters seal/unlock inside this app, saved on this device only, not emailed. Sealing earns +30 XP.</p>
+  <label>Unlock date <input id="letterDate" type="date"></label>
+  <div class="row wrap">
+    <button data-letter-date="2027-04-19" type="button">Boston · Apr 19, 2027</button>
+    <button data-letter-date="2027-06-19" type="button">Grandma's · Jun 19, 2027</button>
+    <button data-letter-date="2027-10-10" type="button">Chicago · Oct 10, 2027</button>
+  </div>
+  <textarea id="letterText" rows="7" placeholder="Dear Future Me, on race morning remember…"></textarea>
+  <button id="saveLetter" class="primary" type="button">Seal letter +30 XP</button>
+  <p id="letterToast" class="xpToast" aria-live="polite"></p>
+  <div id="letterList"></div>
+</section>
+
+<!-- CALM (accessible from Home) -->
 <section id="tab-calm" class="tab card">
   <h2>Race-Day Calm</h2>
   <p class="muted">Affirmations for runners. Reflective support only — not therapy or medical advice.</p>
   <div id="moodGrid" class="moodGrid"></div>
   <p id="calmText" class="affirmation"></p>
-  <div class="row"><button id="calmNext" class="primary">Next affirmation</button><button id="calmSpeak">Nova, read it</button></div>
+  <div class="row"><button id="calmNext" class="primary" type="button">Next affirmation</button><button id="calmSpeak" type="button">Nova, read it</button></div>
   <h3>Breathing square</h3>
   <div id="breathBox" class="breath">Tap start</div>
-  <button id="breathBtn">Start breathing</button>
+  <button id="breathBtn" type="button">Start breathing</button>
   <p class="small">Patient early. Courage late.</p>
+  <div class="row"><button data-go="home" type="button">← Back home</button></div>
 </section>
 
-<section id="tab-write" class="tab card">
-  <h2>Journal</h2>
-  <p id="writePrompt" class="prompt"></p>
-  <button id="newPrompt">New prompt</button>
-  <div class="chips" id="moodChips">
-    <button data-mood="proud">proud</button><button data-mood="tired">tired</button><button data-mood="happy">happy</button>
-    <button data-mood="nervous">nervous</button><button data-mood="strong">strong</button><button data-mood="meh">meh</button>
+<!-- RUNNER -->
+<section id="tab-runner" class="tab">
+  <div class="card">
+    <h2>Your Runner</h2>
+    <div class="runnerPreview scene scene-meadow" id="runnerPreview">
+      <span class="pxcloud pc1"></span><span class="heartSun">♥</span>
+      <span class="pine p1"></span><span class="pine p4"></span>
+      <div class="heroRunner big" id="previewRunner" aria-hidden="true"></div>
+      <span class="path"></span><span class="grass"></span>
+    </div>
+    <p class="small" id="runnerCaption">Make her yours — she runs in the scene at the top.</p>
+    <div id="creator"></div>
+    <h3>Trail scene</h3>
+    <div class="chips" id="sceneChips">
+      <button data-scene="meadow">Meadow Day</button>
+      <button data-scene="snow">Snow Trail</button>
+      <button data-scene="dusk">Rose Dusk</button>
+      <button data-scene="night">Evergreen Night</button>
+    </div>
   </div>
-  <label>Did you feel safe on your run?
-    <select id="safeSelect"><option value="">Skip</option><option>Yes</option><option>Mostly</option><option>No</option></select>
-  </label>
-  <textarea id="entryText" rows="6" placeholder="How did it feel? One honest sentence is enough."></textarea>
-  <div class="row"><button id="voiceBtn">🎙 Talk instead</button><button id="saveEntry" class="primary">Save entry</button></div>
-  <p id="voiceNote" class="small">Voice uses your browser if supported. On iPhone Safari it may not work — typing always does.</p>
-  <h3>Your entries</h3>
-  <div id="entryList"></div>
-  <button id="exportBtn">Export journal (.md)</button>
-</section>
-
-<section id="tab-letters" class="tab card">
-  <h2>Dear Future Me</h2>
-  <p class="muted">Letters seal and unlock inside this app on the date you choose. They are saved on this device only and are not emailed.</p>
-  <label>Unlock date <input id="letterDate" type="date"></label>
-  <div class="row wrap">
-    <button data-letter-date="2027-04-19">Boston · Apr 19, 2027</button>
-    <button data-letter-date="2027-06-19">Grandma's · Jun 19, 2027</button>
-    <button data-letter-date="2027-10-10">Chicago · Oct 10, 2027</button>
+  <div class="card">
+    <h2>Profile + Goal Race</h2>
+    <label>Your name <input id="nameInput" placeholder="Your name" autocomplete="name"></label>
+    <p class="small">Nova greets you by this name — change it anytime, then save your profile.</p>
+    <p class="fieldLabel">Default unit</p>
+    <div class="chips" id="unitChips">
+      <button data-unit="Miles">Miles</button><button data-unit="Kilometers">Kilometers</button>
+    </div>
+    <label>Goal race <input id="goalRace" placeholder="Boston Marathon"></label>
+    <label>Race date <input id="raceDate" type="date"></label>
+    <p class="small" id="countdown"></p>
+    <button id="saveProfile" class="primary" type="button">Save profile</button>
+    <p id="profileToast" class="xpToast" aria-live="polite"></p>
   </div>
-  <textarea id="letterText" rows="7" placeholder="Dear Future Me, on race morning remember…"></textarea>
-  <button id="saveLetter" class="primary">Seal letter</button>
-  <div id="letterList"></div>
+  <div class="card">
+    <h2>About Pixel Miles</h2>
+    <p>A running journal for how it felt, not just how fast. Keep showing up.</p>
+    <p class="small">Your journal, letters, runner and XP stay in this browser's LocalStorage. Clearing browser data can delete them — export anything precious from the Quest Log.</p>
+  </div>
 </section>
 </main>
 
 <footer>
   <p>Pixel Miles · built for fun · feelings over data · Keep showing up. I believe in you 🫶🏼</p>
-  <p class="small">Your journal and letters stay in this browser's LocalStorage. Clearing browser data can delete them — export anything precious.</p>
 </footer>
 <script src="app.js"></script>
 </body>

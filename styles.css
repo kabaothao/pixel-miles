@@ -288,3 +288,109 @@ ul{padding-left:22px}
   .stats,.filters,.row,.chips,.moodGrid{gap:8px}
   .filters button,.row button,.chips button,.moodGrid button{padding-left:9px;padding-right:9px;font-size:12.5px}
 }
+
+/* ==== Prototype match: mint scene / dark evergreen / pink Nova ==== */
+body{background:#0d2b1d;background-image:none;color:#eaffef}
+.sceneWrap{max-width:880px;margin:0 auto;width:100%}
+.scene{height:150px;border:0;box-shadow:none;background:linear-gradient(180deg,#b9e8c8 0 55%,#8fd6a4 55% 78%,#e8d9a8 78% 88%,#5da873 88%)}
+.scene-snow{background:linear-gradient(180deg,#dff3ff 0 55%,#fff 55% 85%,#cfe8f5 85%)}
+.scene-dusk{background:linear-gradient(180deg,#f4a7bd 0 45%,#d96c8a 45% 70%,#7a4a63 70% 88%,#3d2b3d 88%)}
+.scene-night{background:linear-gradient(180deg,#0d2b1d 0 55%,#123524 55% 80%,#1d5c3a 80% 90%,#0a1f14 90%)}
+.sceneTitle{position:absolute;left:12px;top:10px;font-family:var(--px);font-weight:700;letter-spacing:2px;color:#123524;background:rgba(255,253,247,.85);border:3px solid var(--line);padding:2px 8px;font-size:14px}
+.scene-night .sceneTitle{color:#eaffef;background:rgba(13,43,29,.85)}
+.pxcloud{position:absolute;width:56px;height:14px;background:#fff;box-shadow:14px -10px 0 -2px #fff,30px 0 0 -3px #fff;opacity:.95}
+.pc1{left:8%;top:26px}.pc2{left:46%;top:14px;transform:scale(.75)}.pc3{right:8%;top:34px;transform:scale(.6)}
+.heartSun{position:absolute;right:12%;top:16px;font-size:30px;color:#f27d9d;text-shadow:3px 3px 0 #fff;line-height:1}
+.scene .hill{bottom:26px;background:#6fbf87}
+.scene-snow .hill{background:#eaf7ff}.scene-dusk .hill{background:#9c5f7d}.scene-night .hill{background:#1d5c3a}
+.pine{position:absolute;bottom:24px;width:40px;height:72px;background:#14532d;clip-path:polygon(42% 0,58% 0,58% 16%,74% 16%,74% 34%,90% 34%,90% 54%,100% 54%,100% 74%,60% 74%,60% 100%,40% 100%,40% 74%,0 74%,0 54%,10% 54%,10% 34%,26% 34%,26% 16%,42% 16%)}
+.p1{left:4%}.p2{left:16%;transform:scale(.7);transform-origin:bottom}.p3{right:22%;transform:scale(.85);transform-origin:bottom}.p4{right:5%}.p5{right:34%;transform:scale(.6);transform-origin:bottom}
+.path{position:absolute;left:0;right:0;bottom:14px;height:16px;background:repeating-linear-gradient(90deg,#e8d9a8 0 28px,#dcc98f 28px 56px);border-top:3px solid rgba(23,48,31,.35)}
+.grass{position:absolute;left:0;right:0;bottom:0;height:14px;background:repeating-linear-gradient(90deg,#3f9e63 0 18px,#2f7d4c 18px 36px)}
+.heroRunner{position:absolute;left:38%;bottom:16px;width:64px;height:80px;animation:runbob .4s steps(2) infinite alternate;z-index:2}
+.heroRunner.big{left:50%;transform:translateX(-50%);width:88px;height:110px;bottom:18px;animation:none}
+.heroRunner svg,.novaAvatar svg{width:100%;height:100%;display:block;image-rendering:pixelated}
+@keyframes runbob{to{margin-bottom:7px}}
+@media(prefers-reduced-motion:reduce){.heroRunner{animation:none}}
+.hud{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#0d2b1d;color:#fff;font-family:var(--px);font-weight:700;padding:10px 12px;font-size:15px}
+.hudLv{letter-spacing:1px}
+.xpBar{flex:1 1 90px;max-width:220px;height:16px;border:3px solid #fff;background:#123524;position:relative;min-width:70px}
+.xpBar span{position:absolute;inset:0;width:0;background:repeating-linear-gradient(90deg,#f27d9d 0 10px,#d96c8a 10px 20px);transition:width .5s steps(10)}
+.musicBtn{margin-left:auto;padding:6px 10px;min-height:38px;font-size:12px}
+.tabs{position:static;background:#0d2b1d;border:0;padding:4px 10px 12px;flex-wrap:wrap;overflow:visible}
+.tabs button{background:#17402a;color:#dff5e3;border-color:#2f7d4c;box-shadow:3px 3px 0 #000;font-size:13px;padding:9px 12px}
+.tabs button.active{background:#f4a7bd;color:#17301f;border-color:#17301f;box-shadow:3px 3px 0 #000}
+main{padding-top:6px}
+.card{background:#123524;color:#eaffef;border-color:#2f7d4c;box-shadow:6px 6px 0 rgba(0,0,0,.45)}
+.card h2{background:#17402a;color:#fff;border-color:#2f7d4c;box-shadow:4px 4px 0 #000}
+.muted,.small{color:#bfe8c9}
+.novaCard{background:#ffd9e4;color:#17301f;border:4px solid var(--line);box-shadow:7px 7px 0 rgba(0,0,0,.5);padding:16px;margin:14px 0}
+.novaTop{display:flex;gap:14px}
+.novaAvatar{flex:0 0 84px;height:96px;background:#fffdf7;border:3px solid var(--line);box-shadow:4px 4px 0 var(--line);padding:6px}
+.novaText{min-width:0;flex:1}
+.eyebrow{font-family:var(--px);font-weight:700;letter-spacing:2px;font-size:12px;margin:0 0 6px;color:#8a3b55}
+.eyebrow.light{color:#f4a7bd}
+.novaHi{font-family:var(--px);font-size:20px;line-height:1.35;margin:0 0 8px}
+.novaCard button{background:#fff}
+.dash{border:0;border-top:3px dashed #17301f;margin:14px 0}
+.feelingQ{font-family:var(--px);font-weight:700;font-size:17px}
+.feelingChips button.active,.chips button.active{background:#123524;color:#fff}
+.small.dark{color:#5b4350}
+input,textarea,select{background:#0d2b1d;color:#eaffef;border-color:#2f7d4c;box-shadow:inset 3px 3px 0 rgba(0,0,0,.4)}
+.novaCard input{background:#fff;color:#17301f}
+::placeholder{color:#8fb89c}
+button{background:#17402a;color:#eaffef;border-color:#2f7d4c;box-shadow:4px 4px 0 #000}
+button:hover{background:#1d5c3a}
+.primary{background:#f27d9d;color:#17301f;border-color:var(--line)}
+.primary:hover{background:#f4a7bd}
+.quickGrid button{background:#17402a!important;color:#eaffef}
+.stats span{background:#17402a;color:#bfe8c9;border-color:#2f7d4c;box-shadow:3px 3px 0 #000}
+.trail{background:#0d2b1d;color:#eaffef;border-color:#2f7d4c;border-left-color:#f27d9d;box-shadow:5px 5px 0 rgba(0,0,0,.45)}
+.badges span{background:#17402a;color:#ffd9e4;border-color:#2f7d4c}
+.safety{background:#0d2b1d;border-color:#f4a7bd;color:#eaffef}
+.result,.pinkNote{background:#ffd9e4;color:#17301f;border:3px solid var(--line);box-shadow:5px 5px 0 #000;padding:14px;margin:12px 0}
+.entry,.letter{background:#17402a;color:#eaffef;border-color:#2f7d4c;border-left-color:#f27d9d;box-shadow:4px 4px 0 rgba(0,0,0,.45)}
+footer{color:#bfe8c9}
+.formGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fieldLabel{font-family:var(--px);font-weight:700;text-transform:uppercase;letter-spacing:1px;font-size:13px}
+.hearts{display:flex;gap:8px;margin:8px 0}
+.hearts button{font-size:22px;padding:6px 12px;color:#5b7a66;background:#0d2b1d}
+.hearts button.on{color:#f27d9d;background:#ffd9e4}
+.xpToast{font-family:var(--px);font-weight:700;color:#f4a7bd;min-height:24px}
+.questHead{background:#0d2b1d;padding:8px 2px 4px}
+.questTitle{background:none;border:0;box-shadow:none;color:#fff;font-size:clamp(26px,7vw,36px);letter-spacing:3px;padding:0;margin:6px 0}
+.questStats{display:flex;gap:16px;flex-wrap:wrap;font-family:var(--px);color:#bfe8c9;margin:8px 0 14px}
+.questStats strong{color:#fff;font-size:20px}
+.bigBtn{width:100%;font-size:17px;padding:14px;margin-bottom:12px}
+.questCard{position:relative}
+.questCard .xpTag{position:absolute;right:12px;top:12px;font-family:var(--px);font-weight:700;color:#f4a7bd}
+.questCard .heartsRow{color:#f27d9d;font-size:18px;letter-spacing:2px}
+.questCard .delBtn{font-size:11px;padding:5px 8px;min-height:34px;margin-top:8px}
+.badgeGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(140px,100%),1fr));gap:10px}
+.badge{border:3px solid #2f7d4c;background:#0d2b1d;padding:12px;text-align:center;box-shadow:4px 4px 0 rgba(0,0,0,.45)}
+.badge .bIcon{font-size:30px;display:block}
+.badge .bName{font-family:var(--px);font-weight:700;font-size:13px;text-transform:uppercase;display:block;margin:6px 0 2px}
+.badge .bHow{font-size:12.5px;color:#bfe8c9}
+.badge.locked{opacity:.45;filter:grayscale(1)}
+.creatorGroup{margin:14px 0}
+.creatorGroup h3{margin-top:0}
+.swatches{display:flex;gap:9px;flex-wrap:wrap}
+.swatch{width:44px;height:44px;min-height:44px;padding:0;border:3px solid #2f7d4c;box-shadow:3px 3px 0 #000}
+.swatch.active{border-color:#fff;outline:3px solid #f27d9d}
+.runnerPreview{height:190px;border:4px solid var(--line);margin-bottom:12px}
+.filters button.active{background:#f27d9d;color:#17301f;border-color:var(--line)}
+@media(max-width:560px){
+  .scene{height:132px}.heroRunner{width:54px;height:68px;left:36%}
+  .hud{font-size:13.5px;gap:8px}.xpBar{flex-basis:70px}
+  .tabs{gap:7px;padding:2px 8px 10px}.tabs button{font-size:12px;padding:8px 9px}
+  .novaTop{gap:10px}.novaAvatar{flex-basis:68px;height:82px}
+  .novaHi{font-size:17px}
+  .formGrid{grid-template-columns:1fr 1fr;gap:9px}
+  .runnerPreview{height:170px}
+}
+@media(max-width:380px){
+  .hud{font-size:12.5px}.musicBtn{font-size:11px;padding:5px 7px}
+  .tabs button{font-size:11px;padding:7px 7px;letter-spacing:0}
+  .formGrid{grid-template-columns:1fr}
+  .novaAvatar{flex-basis:58px;height:72px}
+}

@@ -2,7 +2,7 @@
 
 A running journal for how it felt, not just how fast.
 
-Pixel Miles is a pink-and-green pixel/Y2K running journal built for fun: Minnesota trails, winter what-to-wear, Race-Day Calm affirmations, short journal prompts, Dear Future Me letters, and Nova, a small companion who checks in and believes in you.
+Pixel Miles is a pink-and-green pixel/Y2K running journal built for fun: a customizable pixel runner, XP/levels/streaks/badges for journaling, a Quest Log, Minnesota trails, winter what-to-wear, Race-Day Calm affirmations, Dear Future Me letters, auto-starting lo-fi R&B beats (toggle in the HUD, double-tap for next track), and Nova, a small companion who checks in and believes in you.
 
 Built by Kay, a Minnesota marathoner training for Boston, Grandma's, and Chicago 2027, with AI assistance. Idea, taste, direction and testing are Kay's; code was built with AI help.
 
@@ -18,7 +18,7 @@ No build step. No database. No accounts.
 
 ## Privacy
 
-Journal entries and Dear Future Me letters are saved only in the visitor's browser with LocalStorage. Nothing is sent to a server. Clearing browser data can delete entries, so export anything precious from the Write tab.
+Journal entries and Dear Future Me letters are saved only in the visitor's browser with LocalStorage. Nothing is sent to a server. Clearing browser data can delete entries, so export anything precious from the Quest Log.
 
 Letters seal/unlock inside the app on the chosen date. They are not emailed.
 
@@ -38,11 +38,11 @@ python3 -m http.server 8000
 
 Then visit `http://localhost:8000`.
 
-## Put it on GitHub (Kay: kabaot / pixel-miles)
+## Put it on GitHub (Kay: kabaothao / pixel-miles)
 
 Preparation only — nothing has been pushed yet.
 
-1. On GitHub, create a new repository named `pixel-miles` under username `kabaot` (skip README/.gitignore/license so upload stays clean), or use the existing repo if it already exists.
+1. On GitHub, create a new repository named `pixel-miles` under username `kabaothao` (skip README/.gitignore/license so upload stays clean), or use the existing repo if it already exists.
 2. Upload every file in this folder to the repo root: `index.html`, `styles.css`, `app.js`, `manifest.webmanifest`, `icon.svg`, `sw.js`, `README.md`.
    - Easiest: GitHub repo page → Add file → Upload files → drag the files in → Commit.
    - Or with git:
@@ -51,7 +51,7 @@ Preparation only — nothing has been pushed yet.
      git add .
      git commit -m "Pixel Miles public PWA"
      git branch -M main
-     git remote add origin https://github.com/kabaot/pixel-miles.git
+     git remote add origin https://github.com/kabaothao/pixel-miles.git
      git push -u origin main
      ```
 3. Never put a password or token in chat or in the repo. GitHub will ask you to sign in through its own flow.
@@ -59,7 +59,7 @@ Preparation only — nothing has been pushed yet.
 ## Deploy on Netlify (free)
 
 1. Go to Netlify and sign in (GitHub sign-in is easiest).
-2. Add new site → Import an existing project → GitHub → choose `kabaot/pixel-miles`.
+2. Add new site → Import an existing project → GitHub → choose `kabaothao/pixel-miles`.
 3. Build command: leave blank. Publish directory: `.` (root).
 4. Deploy. Netlify gives you a free `*.netlify.app` link.
 5. Optional: Site settings → Change site name, e.g. `pixel-miles` if available.
