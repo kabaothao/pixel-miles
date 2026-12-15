@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123524">
+<meta name="description" content="Pixel Miles — a running journal for how it felt, not just how fast. Minnesota trails, winter layers, race-day calm.">
+<title>Pixel Miles — feelings over data</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="logo" aria-hidden="true">▦</div>
+  <div><h1>Pixel Miles</h1><p>How it felt, not just how fast.</p></div>
+  <button id="musicBtn" class="pill" type="button">♪ lo-fi</button>
+</header>
+
+<main>
+<section class="hero card">
+  <div class="scene" aria-hidden="true"><span class="sun"></span><span class="tree t1"></span><span class="tree t2"></span><span class="runner">🏃🏻‍♀️</span><span class="ground"></span></div>
+  <div class="nova">
+    <div class="avatar" aria-hidden="true">✦</div>
+    <div>
+      <p id="novaGreeting"><strong>Hi, I'm Nova.</strong> I'm so happy you're here.</p>
+      <p id="novaLine" class="muted">Showing up and staying consistent means so much.</p>
+      <label class="nameRow">Your name <input id="nameInput" placeholder="Kay" autocomplete="name"></label>
+    </div>
+  </div>
+  <label class="searchLabel" for="homeSearch">Find a Minnesota trail</label>
+  <input id="homeSearch" class="bigSearch" placeholder="Try: Duluth, bathroom, winter, parking…" autocomplete="off">
+  <div id="homeResults" class="miniResults"></div>
+  <div class="quickGrid">
+    <button data-go="winter">❄ Winter layers</button>
+    <button data-go="calm">♡ Race-Day Calm</button>
+    <button data-go="write">✎ 30-sec journal</button>
+    <button data-go="letters">✉ Dear Future Me</button>
+  </div>
+  <p class="small">Dark by about 4:30pm in December in Minnesota. Assume trails are dark unless lighting is verified — bring a headlamp, reflective gear, and tell someone your route.</p>
+</section>
+
+<nav class="tabs" aria-label="Pixel Miles sections">
+  <button data-tab="home" class="active">Home</button>
+  <button data-tab="trails">Trails</button>
+  <button data-tab="winter">Winter</button>
+  <button data-tab="calm">CALM</button>
+  <button data-tab="write">Write</button>
+  <button data-tab="letters">Letters</button>
+</nav>
+
+<section id="tab-home" class="tab active card">
+  <h2>Today</h2>
+  <p><strong>Affirmation of the day</strong></p>
+  <p id="dailyAffirmation" class="affirmation"></p>
+  <p><strong>Small prompt</strong></p>
+  <p id="dailyPrompt" class="prompt"></p>
+  <button class="primary" data-go="write">Write for 30 seconds</button>
+  <div class="stats"><span id="entryCount">0 entries</span><span id="letterCount">0 letters</span><span>Saved on this device only</span></div>
+</section>
+
+<section id="tab-trails" class="tab card">
+  <h2>Minnesota Trails</h2>
+  <p class="muted">Bathroom, water, parking, winter and lighting can change by season. Anything marked “check before you go” is not verified here — check the park/trail page before you head out.</p>
+  <input id="trailSearch" class="bigSearch" placeholder="Search name, city, winter, parking…" autocomplete="off">
+  <div class="filters">
+    <button data-filter="all" class="active">All</button>
+    <button data-filter="Twin Cities">Twin Cities</button>
+    <button data-filter="South Metro">South Metro</button>
+    <button data-filter="Duluth">Duluth</button>
+    <button data-filter="winter">Winter</button>
+    <button data-filter="lit">Lit after dark</button>
+  </div>
+  <div id="trailList"></div>
+  <div class="safety">
+    <h3>Run safe, bestie</h3>
+    <p>Share your route, carry your phone, trust your gut, choose populated/lit routes after dark, and turn around if something feels off. If you need support in Minnesota: Day One 1-866-223-1111. National: RAINN 1-800-656-4673. In an emergency call 911.</p>
+  </div>
+</section>
+
+<section id="tab-winter" class="tab card">
+  <h2>Winter what-to-wear</h2>
+  <p class="muted">Use feels-like temperature, not just the number. Wind, snow and darkness change the plan.</p>
+  <label>Feels like °F <input id="tempInput" type="number" value="20" min="-30" max="70"></label>
+  <button id="tempBtn" class="primary">Show layers</button>
+  <div id="winterResult" class="result"></div>
+  <ul>
+    <li>40°F and below gets tricky: layers you can vent beat one heavy coat.</li>
+    <li>Cover ears/hands early; bring a headlamp for December afternoons.</li>
+    <li>Traction helps on ice; shorten stride on slick corners.</li>
+    <li>Check forecast, wind and sunset before you go — this page is not live weather.</li>
+  </ul>
+</section>
+
+<section id="tab-calm" class="tab card">
+  <h2>Race-Day Calm</h2>
+  <p class="muted">Affirmations for runners. Reflective support only — not therapy or medical advice.</p>
+  <div id="moodGrid" class="moodGrid"></div>
+  <p id="calmText" class="affirmation"></p>
+  <div class="row"><button id="calmNext" class="primary">Next affirmation</button><button id="calmSpeak">Nova, read it</button></div>
+  <h3>Breathing square</h3>
+  <div id="breathBox" class="breath">Tap start</div>
+  <button id="breathBtn">Start breathing</button>
+  <p class="small">Patient early. Courage late.</p>
+</section>
+
+<section id="tab-write" class="tab card">
+  <h2>Journal</h2>
+  <p id="writePrompt" class="prompt"></p>
+  <button id="newPrompt">New prompt</button>
+  <div class="chips" id="moodChips">
+    <button data-mood="proud">proud</button><button data-mood="tired">tired</button><button data-mood="happy">happy</button>
+    <button data-mood="nervous">nervous</button><button data-mood="strong">strong</button><button data-mood="meh">meh</button>
+  </div>
+  <label>Did you feel safe on your run?
+    <select id="safeSelect"><option value="">Skip</option><option>Yes</option><option>Mostly</option><option>No</option></select>
+  </label>
+  <textarea id="entryText" rows="6" placeholder="How did it feel? One honest sentence is enough."></textarea>
+  <div class="row"><button id="voiceBtn">🎙 Talk instead</button><button id="saveEntry" class="primary">Save entry</button></div>
+  <p id="voiceNote" class="small">Voice uses your browser if supported. On iPhone Safari it may not work — typing always does.</p>
+  <h3>Your entries</h3>
+  <div id="entryList"></div>
+  <button id="exportBtn">Export journal (.md)</button>
+</section>
+
+<section id="tab-letters" class="tab card">
+  <h2>Dear Future Me</h2>
+  <p class="muted">Letters seal and unlock inside this app on the date you choose. They are saved on this device only and are not emailed.</p>
+  <label>Unlock date <input id="letterDate" type="date"></label>
+  <div class="row wrap">
+    <button data-letter-date="2027-04-19">Boston · Apr 19, 2027</button>
+    <button data-letter-date="2027-06-19">Grandma's · Jun 19, 2027</button>
+    <button data-letter-date="2027-10-10">Chicago · Oct 10, 2027</button>
+  </div>
+  <textarea id="letterText" rows="7" placeholder="Dear Future Me, on race morning remember…"></textarea>
+  <button id="saveLetter" class="primary">Seal letter</button>
+  <div id="letterList"></div>
+</section>
+</main>
+
+<footer>
+  <p>Pixel Miles · built for fun · feelings over data · Keep showing up. I believe in you 🫶🏼</p>
+  <p class="small">Your journal and letters stay in this browser's LocalStorage. Clearing browser data can delete them — export anything precious.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
