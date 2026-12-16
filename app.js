@@ -434,12 +434,17 @@ if ("serviceWorker" in navigator) {
 }
 
 /* ===== Pixel runner character creator + profile + Nova check-in ===== */
-const DEFAULT_CHAR={skin:"#f2c49b",hair:"#2b2118",shirt:"#f27d9d",shorts:"#123524",shoes:"#ffffff",scene:"meadow"};
+const DEFAULT_CHAR={skin:"#f2c49b",hair:"#2b2118",hairstyle:"long",shirt:"#f27d9d",shorts:"#123524",shoes:"#ffffff",scene:"meadow"};
 let character={...DEFAULT_CHAR,...store.get("character",{})};
 function runnerSvg(c){
   const px=(x,y,w,h,f)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`;
+  const style=c.hairstyle||"long";
+  const hairTop = style==="cap" ? px(5,1,6,2,c.shirt)+px(10,2,4,1,c.shirt)+px(4,2,1,2,c.hair)
+    : style==="bun" ? px(7,0,3,2,c.hair)+px(5,1,6,2,c.hair)+px(4,2,1,3,c.hair)+px(11,1,3,2,c.shirt)
+    : style==="short" ? px(5,1,6,2,c.hair)+px(4,2,1,2,c.hair)+px(11,1,3,2,c.shirt)
+    : px(5,1,6,2,c.hair)+px(4,2,2,5,c.hair)+px(10,2,2,3,c.hair)+px(11,1,3,2,c.shirt);
   return `<svg viewBox="0 0 16 20" shape-rendering="crispEdges" aria-hidden="true">
-  ${px(5,1,6,2,c.hair)}${px(4,2,2,5,c.hair)}${px(10,2,2,3,c.hair)}${px(11,1,3,2,c.shirt)}
+  ${hairTop}
   ${px(5,3,6,4,c.skin)}${px(7,5,1,1,"#17301f")}${px(9,5,1,1,"#17301f")}${px(7,6,2,1,"#d96c8a")}
   ${px(4,7,8,4,c.shirt)}${px(2,8,2,4,c.skin)}${px(12,7,2,3,c.skin)}${px(13,10,2,2,c.skin)}
   ${px(5,11,6,3,c.shorts)}
@@ -454,6 +459,7 @@ function renderCharacter(){
     el.className=el.className.replace(/scene-\w+/,"scene-"+character.scene);});
   $$("#sceneChips button").forEach(b=>b.classList.toggle("active",b.dataset.scene===character.scene));
   $$("#creator .swatch").forEach(b=>b.classList.toggle("active",character[b.dataset.part]===b.dataset.color));
+  $$("#creator [data-hairstyle]").forEach(b=>b.classList.toggle("active",character.hairstyle===b.dataset.hairstyle));
 }
 const CREATOR=[
  ["skin","Skin",["#ffe0bd","#f2c49b","#d99a63","#a96a3f","#6f4423"]],
@@ -462,10 +468,11 @@ const CREATOR=[
  ["shorts","Shorts",["#123524","#17301f","#f27d9d","#5b7a9e","#2b2118"]],
  ["shoes","Shoes",["#ffffff","#f4a7bd","#ffd66e","#a8dcff","#bfe8c9"]],
 ];
-$("#creator").innerHTML=CREATOR.map(([part,label,colors])=>`
+$("#creator").innerHTML=`<div class="creatorGroup"><h3>Hairstyle</h3><div class="chips">${[["short","Short"],["long","Long"],["bun","Bun"],["cap","Cap"]].map(([v,l])=>`<button type="button" data-hairstyle="${v}">${l}</button>`).join("")}</div></div>`+CREATOR.map(([part,label,colors])=>`
  <div class="creatorGroup"><h3>${label}</h3><div class="swatches">
  ${colors.map(col=>`<button type="button" class="swatch" data-part="${part}" data-color="${col}" style="background:${col}" aria-label="${label} ${col}"></button>`).join("")}
  </div></div>`).join("");
+$$("#creator [data-hairstyle]").forEach(b=>b.addEventListener("click",()=>{character.hairstyle=b.dataset.hairstyle;store.set("character",character);renderCharacter();}));
 $$("#creator .swatch").forEach(b=>b.addEventListener("click",()=>{
   character[b.dataset.part]=b.dataset.color; store.set("character",character); renderCharacter();
 }));
